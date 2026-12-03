@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournoi Marcel Scott</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101820;
+            color: white;
+        }
+
+        header {
+            background: linear-gradient(135deg, #101820, #30443e);
+            text-align: center;
+            padding: 65px 20px;
+            border-bottom: 3px solid #d4af37;
+        }
+
+        header h1 {
+            font-size: clamp(32px, 7vw, 58px);
+            margin: 15px 0;
+        }
+
+        .or {
+            color: #d4af37;
+        }
+
+        nav {
+            background: #080e14;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 10px;
+            gap: 5px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        section {
+            max-width: 1000px;
+            margin: 25px auto;
+            padding: 25px;
+            background: #1b2833;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #d4af37;
+            border-bottom: 1px solid #46515a;
+            padding-bottom: 12px;
+        }
+
+        .statistiques {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+
+        .stat {
+            background: #101820;
+            padding: 20px 5px;
+            border-radius: 8px;
+        }
+
+        .stat strong {
+            display: block;
+            color: #d4af37;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 5px;
+            text-align: center;
+            border-bottom: 1px solid #46515a;
+        }
+
+        th {
+            color: #d4af37;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #080e14;
+            color: #aab5bf;
+        }
+
+        @media (max-width: 600px) {
+            section {
+                margin: 15px 10px;
+                padding: 18px;
+            }
+
+            nav a {
+                font-size: 13px;
+                padding: 8px;
+            }
+
+            .stat strong {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="accueil">
+        <div style="font-size: 65px;">🎯</div>
+
+        <p class="or">TOURNOI DE DARDS</p>
+
+        <h1>MARCEL SCOTT</h1>
+
+        <h2 style="border: none;">2e ÉDITION</h2>
+
+        <h3>Samedi 23 janvier 2027</h3>
+
+        <p>Granby, Québec</p>
+    </header>
+
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#informations">Informations</a>
+        <a href="#participants">Participants</a>
+        <a href="#bourses">Bourses</a>
+        <a href="#reglements">Règlements</a>
+        <a href="#resultats">Résultats</a>
+        <a href="#archives">Archives</a>
+    </nav>
+
+    <section id="informations">
+        <h2>Informations générales</h2>
+
+        <div class="statistiques">
+            <div class="stat">
+                <strong>96</strong>
+                Joueurs maximum
+            </div>
+
+            <div class="stat">
+                <strong>600 $</strong>
+                Premier prix garanti
+            </div>
+
+            <div class="stat">
+                <strong>20 $</strong>
+                Par joueur
+            </div>
+        </div>
+
+        <p><b>Date :</b> Samedi 23 janvier 2027</p>
+        <p><b>Formule :</b> Double - 2 contre 2</p>
+        <p><b>Lieu :</b> À préciser</p>
+        <p><b>Horaire :</b> À préciser</p>
+    </section>
+
+    <section id="participants">
+        <h2>Liste des participants</h2>
+
+        <p>La liste des participants sera publiée ici.</p>
+    </section>
+
+    <section id="bourses">
+        <h2>Bourses du tournoi</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Position</th>
+                    <th>Principale</th>
+                    <th>Consolation</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1re</td>
+                    <td>600 $</td>
+                    <td>100 $</td>
+                </tr>
+
+                <tr>
+                    <td>2e</td>
+                    <td>300 $</td>
+                    <td>80 $</td>
+                </tr>
+
+                <tr>
+                    <td>3e et 4e</td>
+                    <td>160 $</td>
+                    <td>60 $</td>
+                </tr>
+
+                <tr>
+                    <td>5e à 8e</td>
+                    <td>80 $</td>
+                    <td>40 $</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="reglements">
+        <h2>Règlements</h2>
+
+        <p>Les règlements complets seront publiés ici.</p>
+    </section>
+
+    <section id="resultats">
+        <h2>Résultats du tournoi</h2>
+
+        <p>À venir le 23 janvier 2027.</p>
+    </section>
+
+    <section id="archives">
+        <h2>Archives</h2>
+
+        <p>Historique des éditions précédentes.</p>
+    </section>
+
+    <footer>
+        © 2027 - Tournoi Marcel Scott
+        <br><br>
+        Tournoi indépendant de dards
+    </footer>
+
+</body>
+</html>
