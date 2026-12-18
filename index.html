@@ -12,6 +12,7 @@
   "@type": "SportsEvent",
   "name": "Tournoi de dards Marcel Scott 2027 – 2e édition",
   "startDate": "2027-01-23T12:30:00-05:00",
+  "endDate": "2027-01-23T20:30:00-05:00",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "location": {
@@ -40,6 +41,7 @@
     "@type": "Offer",
     "price": 20,
     "priceCurrency": "CAD",
+    "availability": "https://schema.org/InStock",
     "url": "https://dartdirect.github.io/tournoimarcelscott/#participants"
   }
 }
@@ -436,7 +438,7 @@ footer .site-stats{flex:0 0 100%;text-align:center;color:#929d95;font-size:11px;
 <div class="wrap">
 
 <section><div class="eyebrow"><span data-en="SEE YOU ON JANUARY 23">RENDEZ-VOUS LE 23 JANVIER</span></div><h2><span data-en="Tournament countdown">Le compte à rebours</span></h2><div aria-label="Temps avant le tournoi" data-en-aria-label="Time until the tournament" class="clock" id="clock"></div></section>
-<section class="split" id="informations"><div><div class="eyebrow"><span data-en="2027 EDITION">ÉDITION 2027</span></div><h2><span data-en="The tournament">Le tournoi</span></h2><p class="muted"><span data-en="This independent darts tournament pairs you with a randomly drawn partner. You’ll compete together as a team of two.">Un tournoi indépendant consacré à la passion des dards et à la compétition. Les équipes de deux joueurs sont formées par tirage au sort.</span></p></div><dl class="details"><div><dt>Date</dt><dd><span data-en="January 23, 2027">23 janvier 2027</span></dd></div><div><dt><span data-en="Format">Formule</span></dt><dd><span data-en="501 SI/DO – Blind draw doubles">501 SI/DO – Double à la pige</span></dd></div><div><dt><span data-en="Capacity">Capacité maximale</span></dt><dd><span data-en="96 players (48 teams)">96 joueurs (48 équipes)</span></dd></div><div><dt><span data-en="Entry fee">Coût</span></dt><dd><span data-en="$20 per player">20 $ par joueur</span></dd></div><div><dt><span data-en="Venue">Lieu</span></dt><dd><a class="venue-inline" href="#lieu">Club Princesse – Granby<br/>405, rue York</a></dd></div><div><dt><span data-en="Doors open">Ouverture des portes</span></dt><dd><span data-en="10 a.m.">10 h</span></dd></div><div><dt><span data-en="Check-in">Confirmation des présences</span></dt><dd><span data-en="Before 11:30 a.m.">Avant 11 h 30</span></dd></div><div><dt><span data-en="Tournament starts">Début du tournoi</span></dt><dd><span data-en="12:30 p.m.">12 h 30</span></dd></div></dl></section>
+<section class="split" id="informations"><div><div class="eyebrow"><span data-en="2027 EDITION">ÉDITION 2027</span></div><h2><span data-en="The tournament">Le tournoi</span></h2><p class="muted"><span data-en="This independent darts tournament pairs you with a randomly drawn partner. You’ll compete together as a team of two.">Un tournoi indépendant consacré à la passion des dards et à la compétition. Les équipes de deux joueurs sont formées par tirage au sort.</span></p></div><dl class="details"><div><dt>Date</dt><dd><span data-en="January 23, 2027">23 janvier 2027</span></dd></div><div><dt><span data-en="Format">Formule</span></dt><dd><span data-en="501 SI/DO – Blind draw doubles">501 SI/DO – Double à la pige</span></dd></div><div><dt><span data-en="Capacity">Capacité maximale</span></dt><dd><span data-en="96 players (48 teams)">96 joueurs (48 équipes)</span></dd></div><div><dt><span data-en="Entry fee">Coût</span></dt><dd><span data-en="$20 per player">20 $ par joueur</span></dd></div><div><dt><span data-en="Venue">Lieu</span></dt><dd><a class="venue-inline" href="#lieu">Club Princesse – Granby<br/>405, rue York</a></dd></div><div><dt><span data-en="Doors open">Ouverture des portes</span></dt><dd><span data-en="10 a.m.">10 h</span></dd></div><div><dt><span data-en="Check-in">Confirmation des présences</span></dt><dd><span data-en="Before 11:30 a.m.">Avant 11 h 30</span></dd></div><div><dt><span data-en="Tournament starts">Début du tournoi</span></dt><dd><span data-en="12:30 p.m.">12 h 30</span></dd></div><div><dt><span data-en="Estimated end time">Fin prévue du tournoi</span></dt><dd><span data-en="8:30 p.m.">20 h 30</span></dd></div></dl></section>
 <section id="lieu" aria-labelledby="lieu-titre">
  <div>
   <div class="eyebrow"><span data-en="Venue">Lieu du tournoi</span></div>
@@ -550,6 +552,13 @@ footer .site-stats{flex:0 0 100%;text-align:center;color:#929d95;font-size:11px;
     const bar = document.querySelector('.reservation-progress');
     const stats = document.querySelectorAll('.reservation-stats strong');
     const n = players.length;
+    const eventData = document.querySelector('script[type="application/ld+json"]');
+    const tournament = JSON.parse(eventData.textContent);
+    const availability = n >= bar.max ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock';
+    if (tournament.offers.availability !== availability) {
+      tournament.offers.availability = availability;
+      eventData.textContent = JSON.stringify(tournament);
+    }
     bar.value = n;
     stats[0].textContent = n;
     stats[1].textContent = Math.max(0, bar.max - n);
